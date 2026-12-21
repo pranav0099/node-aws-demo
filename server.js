@@ -1,19 +1,23 @@
 
-const http = require('http');
+const http = require("http");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
+  if (req.url === "/health") {
     res.writeHead(200, {
-        'Content-Type': 'text/html'
+      "Content-Type": "text/plain"
     });
+    return res.end("OK");
+  }
 
-    res.end(`
-        <h1>Hello from Node.js!</h1>
-        <p>My first Node.js application is running.</p>
-    `);
+  res.writeHead(200, {
+    "Content-Type": "text/html"
+  });
+
+  res.end("<h1>Hello from Node.js!</h1>");
 });
 
-server.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log("Server running on port " + PORT);
 });
